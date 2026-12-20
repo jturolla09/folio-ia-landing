@@ -1,0 +1,90 @@
+# Plano de atualização da landing: novidades do app
+
+Status: rascunho. Nada deste plano vai ao ar antes das features estarem em produção. Cada bloco abaixo só é aplicado em `index.html` depois que o PR correspondente do app (folio-ia) for publicado.
+
+## Regras de copy (valem para tudo)
+
+- Organização, nunca interpretação. Nada de "diagnóstico", "análise", "alerta", "risco", "insight". A palavra "diagnóstico" só aparece em negação (FAQ já existente).
+- Sem travessão longo, sem exclamação, sem emoji como ícone (DESIGN.md / PRODUCT.md).
+- Vacinas: o app só mostra a próxima dose quando ela está escrita na carteira. A landing nunca promete "calcula a próxima dose" nem "diz quando você deve vacinar".
+- Compartilhar com médico: é um link, não uma conta de médico. Não prometer "seguro" absoluto; falar dos controles reais (prazo, PIN opcional, revogar, registro de acessos).
+- Imagens: o app guarda, agrupa e deixa ver as séries. Não "lê" a imagem. O laudo continua sendo o do médico.
+- Plano pago: imagens (armazenamento) são Premium; link do visualizador e laudo são grátis. Confirmar valores finais com o João antes de citar números (2 GB por conta, 300 MB por exame foi decisão de migração, ainda não preço público).
+
+## Mapa: feature, onde entra na página, gate de publicação
+
+| PR | Feature | Onde na landing | Publicar quando |
+|----|---------|-----------------|-----------------|
+| #112 | Filtros por tipo + imagem agrupada por região | Nova seção "Tudo no seu arquivo" (bloco A) + FAQ de arquivos | #112 em produção |
+| #109 | Link do visualizador (PACS) no exame | Bloco B (exame de imagem), item "link do visualizador" | #109 + migração aplicada |
+| #110 | Importar ZIP/DICOM, séries com miniaturas e visualizador | Bloco B, item "imagens no arquivo" | #110 em produção |
+| #114 | Guia de como subir exame de imagem | Bloco B, frase de apoio; FAQ "como subo um exame de imagem" | #114 em produção |
+| #113 | Vacinas com próxima dose | Bloco C | #113 + 2 migrações aplicadas |
+| #115 | Compartilhar imagens com médico por link | Reescreve beat 3 ("Você leva o histórico...") + FAQ | #115 + migração + funções exam-share-* no ar |
+
+Ordem sugerida de merge na landing segue a ordem de produção do app. Cada bloco é independente, então dá para publicar um por vez.
+
+## Bloco A: filtros e grupos (após #112)
+
+Nova seção paper entre o beat 2 (valores) e o beat 3 (consultório), numerada 02, e o beat 3 vira 03.
+
+- Eyebrow: Seu arquivo inteiro
+- H2: Cada tipo de exame no seu lugar.
+- Corpo: Sangue, imagem, vacinas e bioimpedância no mesmo arquivo. Filtre por tipo e, nos exames de imagem, veja tudo agrupado por região do corpo, como joelho direito, joelho esquerdo ou pé, sempre em ordem de data.
+- Visual: mockup HTML (padrão do `app-frame` atual) com os chips Todos / Sangue / Imagem / Vacinas / Bioimpedância e a lista de Imagem agrupada por região. Referência pronta: `/mnt/project-files/exam-grouping/4-imagem-por-regiao.png` (mockup aprovado, variação B).
+- Atualizar `llms.txt`: "Organiza exames por tipo (sangue, imagem, vacinas, bioimpedância) e agrupa exames de imagem por região do corpo."
+
+## Bloco B: exame de imagem completo (após #109, #110, #114)
+
+Seção cobalt (respeita o ritmo cobalt/paper).
+
+- H2: Laudo e imagens no mesmo exame.
+- Corpo: Guarde o laudo, as imagens da ressonância ou tomografia e o link do visualizador do laboratório juntos, em um exame só. Cada parte é opcional.
+- Três itens curtos:
+  - Link do visualizador. Cole o link que o laboratório enviou e abra com um toque.
+  - Imagens no arquivo. Envie o ZIP do exame e o Folio AI separa as séries, com miniaturas, para você rolar as fatias.
+  - Passo a passo. Um guia dentro do app mostra como pegar o ZIP no portal do laboratório.
+- Linha de plano: O link do visualizador e o laudo são gratuitos. Guardar as imagens faz parte do plano Premium. (só publicar com preço/limites confirmados)
+- Visual: prints reais já gerados: `/mnt/project-files/exam-imaging/prints-reais/` (1, 2, 4) e `prints-guia/2-guia-aberto.png`. Converter para webp como os heros atuais. Usar apenas dados fictícios (skill mock-screenshots do app-creation-plugin), nunca exame real.
+- FAQ "Quais arquivos posso enviar?" passa a: PDFs de sangue e bioimpedância têm os valores extraídos. Exames de imagem podem ser guardados com laudo, ZIP de imagens e link do visualizador.
+- Novo FAQ: "Como subo um exame de imagem?" Resposta curta apontando o guia do app.
+
+## Bloco C: vacinas (após #113)
+
+- H2: Sua carteira de vacinação, guardada.
+- Corpo: Fotografe a carteira. O Folio AI registra cada dose e, quando a carteira traz a data da próxima dose, mostra no card "Próximas doses" e gera um lembrete no seu calendário.
+- Nota de rodapé do bloco: A data da próxima dose vem do que está escrito na carteira. O Folio AI não calcula esquemas de vacinação.
+- Visual: mockup do card "Próximas doses" com dados fictícios.
+- Atenção: lembrete é arquivo de calendário (.ics) com alarme, não push. Não escrever "notificação".
+
+## Bloco D: compartilhar com o médico (após #115) e beat 3
+
+Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mantendo a frase de limite.
+
+- H2 (mantém): Você leva o histórico para o consultório.
+- Corpo novo: Gere um link para o exame, escolha por quanto tempo ele vale (7 dias por padrão, ou 24 horas) e, se quiser, proteja com PIN. O médico abre as imagens no navegador, sem criar conta. Você pode cancelar o link quando quiser e ver quando ele foi aberto.
+- Mantém a linha: Sem diagnósticos, sem interpretações médicas. Só organização.
+- Pendente no produto: aviso por e-mail ao paciente em novo acesso ainda não existe. Não citar na landing.
+- Download das imagens vem ligado por padrão e é registrado. Se citar, citar com isso ("o download fica registrado").
+- Novo FAQ: "Como funciona o link para o médico?" Cobrir prazo, PIN, cancelamento e registro de acessos. Incluir a ressalva: quem tem o link (e o PIN, se houver) abre o exame, por isso o link expira e pode ser cancelado.
+- Privacidade: a Política de Privacidade e `terms-of-service.html` precisam citar o compartilhamento por link e o armazenamento de imagens antes de publicar este bloco. Isso é pré-requisito, não opcional. Rever também `account-deletion.html` (imagens e links são apagados junto com a conta?).
+
+## Hero e SEO (último passo, quando todos estiverem no ar)
+
+- Hero sub: manter. Não inflar. Opcional: "Sangue, imagem e vacinas em um lugar só." como linha secundária.
+- `llms.txt` e meta description: acrescentar imagem, vacinas e compartilhamento com médico por link; manter a seção "Limites do produto" intacta.
+- `sitemap.xml`: sem mudança (página única).
+- Atualizar `hero-app-*.webp` se a home do app mudar com os filtros (SHAPE.md, "Asset Regeneration").
+
+## Verificação antes de cada publicação
+
+1. Rodar o checklist de copy acima (grep por "diagnóstic", "interpret", "alerta", "risco", "—", "!").
+2. Conferir no Chrome mobile 320 px e desktop; `prefers-reduced-motion`.
+3. Confirmar com João: valores do Premium, e se a página pode citar "Premium" antes da cobrança existir.
+4. Merge só depois do deploy do app correspondente. Vercel publica a landing no merge, então o merge é o gate.
+
+## Perguntas em aberto para o João
+
+1. Citar o plano Premium e limites de armazenamento na landing, ou só dizer "plano pago"?
+2. Quer a seção de compartilhamento com médico em destaque (reescrever beat 3) ou como item menor?
+3. Os mockups podem usar os prints reais já gerados no app (dados fictícios) ou prefere telas redesenhadas em HTML como o `app-frame` atual?
