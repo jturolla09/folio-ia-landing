@@ -103,4 +103,11 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 - A frase "Sem diagnósticos, sem interpretações médicas" voltou ao tamanho de texto normal.
 - Miniaturas são ilustrações, não exames reais. Decisão final do João.
 - Os blocos já estão todos em `index.html` neste PR: mesclar publica todos de uma vez. Para publicar por etapas, separar em PRs.
-- Falta antes do merge: Política de Privacidade, Termos e `llms.txt`.
+- Política de Privacidade, Termos, exclusão de conta e `llms.txt` já estão neste PR.
+
+## Conferir antes do merge
+
+- Trocar a data "Última atualização" da Política e dos Termos pelo dia da publicação.
+- Atualizar também a Política e os Termos dentro do app (`legal.*` em pt-BR.json e en.json do folio-ia), que são textos separados.
+- No app, excluir um exame pela lista (`ExamsList.tsx`) ou excluir todos (`Settings.tsx`) não remove os arquivos de imagem do armazenamento. Só a exclusão pela tela do exame (`ExamDetail.tsx`) remove. Corrigir antes de lançar o #110.
+- Os arquivos DICOM são guardados e compartilhados sem remover nome e data de nascimento do paciente. A Política avisa. Decidir se o app também avisa ao criar o link.
