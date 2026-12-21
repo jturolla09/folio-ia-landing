@@ -1052,6 +1052,88 @@
     .form-submit     { width: 100%; }
     .scroll-cue-text { display: none; }
   }
+
+  /* ============================================================
+     NOVIDADES (arquivo, imagem, vacinas, link para o médico)
+     Mockups em HTML/CSS com dados fictícios.
+  ============================================================ */
+  .nv-mock {
+    background: oklch(0.99 0.004 264);
+    border: 1px solid var(--paper-border);
+    border-radius: 16px;
+    padding: 20px;
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+    box-shadow: 0 28px 72px oklch(0.06 0.03 264 / 0.18), 0 6px 20px oklch(0.06 0.03 264 / 0.10);
+    color: var(--ink);
+  }
+  .cobalt-surface .nv-mock {
+    box-shadow: 0 0 0 1px oklch(0.30 0.06 264 / 0.40), 0 28px 72px oklch(0.06 0.03 264 / 0.60);
+  }
+  .nv-mock-title { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .nv-label {
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.10em;
+    text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px;
+  }
+  .nv-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .nv-chip {
+    font-size: 0.8125rem; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--paper-border); color: var(--ink); background: var(--paper);
+  }
+  .nv-chip.on { background: var(--cobalt-accent); border-color: var(--cobalt-accent); color: var(--on-cobalt); }
+  .nv-group { border: 1px solid var(--paper-border); border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+  .nv-group-head {
+    display: flex; justify-content: space-between; padding: 10px 14px;
+    background: var(--paper); font-size: 0.875rem; font-weight: 600;
+  }
+  .nv-group-head span:last-child { font-weight: 400; color: var(--ink-soft); }
+  .nv-row {
+    display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px;
+    border-top: 1px solid var(--paper-border); font-size: 0.875rem;
+  }
+  .nv-row small { display: block; color: var(--ink-soft); font-size: 0.75rem; }
+  .nv-row time { color: var(--ink-soft); font-size: 0.8125rem; white-space: nowrap; }
+
+  .nv-series { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nv-serie { border: 1px solid var(--paper-border); border-radius: 12px; overflow: hidden; background: var(--paper); }
+  .nv-thumb {
+    height: 92px;
+    background:
+      radial-gradient(ellipse 34% 42% at 50% 52%, oklch(0.62 0.01 264) 0%, oklch(0.40 0.01 264) 55%, transparent 72%),
+      oklch(0.12 0.01 264);
+  }
+  .nv-thumb.b { background:
+      radial-gradient(ellipse 46% 30% at 50% 50%, oklch(0.66 0.01 264) 0%, oklch(0.38 0.01 264) 58%, transparent 74%),
+      oklch(0.12 0.01 264); }
+  .nv-serie p { padding: 8px 10px 0; font-size: 0.8125rem; font-weight: 600; }
+  .nv-serie small { display: block; padding: 0 10px 8px; font-size: 0.75rem; color: var(--ink-soft); }
+  .nv-linkbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    border: 1px solid var(--paper-border); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;
+    font-size: 0.875rem; font-weight: 500;
+  }
+  .nv-btn { background: var(--cobalt-accent); color: var(--on-cobalt); border-radius: 10px; padding: 8px 12px; font-size: 0.8125rem; font-weight: 600; }
+
+  .nv-list { list-style: none; display: grid; gap: 14px; max-width: 52ch; margin-top: 8px; }
+  .nv-list li { font-size: clamp(0.9375rem, 1.3vw, 1.0625rem); line-height: 1.6; color: var(--ink-soft); }
+  .nv-list strong { color: var(--ink); font-weight: 600; }
+  .cobalt-surface .nv-list li { color: var(--on-cobalt-dim); }
+  .cobalt-surface .nv-list strong { color: var(--on-cobalt); }
+  .nv-note { font-size: 0.8125rem; color: var(--ink-soft); line-height: 1.55; max-width: 52ch; }
+  .cobalt-surface .nv-note { color: var(--on-cobalt-dim); }
+  .nv-caption { font-size: 0.75rem; color: var(--ink-soft); text-align: center; margin-top: 12px; }
+
+  .nv-dose { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--paper-border); font-size: 0.9375rem; }
+  .nv-dose:first-of-type { border-top: none; }
+  .nv-dose small { display: block; color: var(--ink-soft); font-size: 0.75rem; }
+  .nv-dose time { font-weight: 600; white-space: nowrap; }
+  .nv-meta { display: grid; gap: 8px; margin-bottom: 16px; }
+  .nv-meta div { display: flex; justify-content: space-between; font-size: 0.875rem; padding: 9px 12px; background: var(--paper); border-radius: 10px; }
+  .nv-meta span:first-child { color: var(--ink-soft); }
+  .nv-meta span:last-child { font-weight: 600; }
+  .nv-btn-ghost { text-align: center; border: 1px solid var(--paper-border); border-radius: 10px; padding: 9px; font-size: 0.8125rem; font-weight: 600; }
+  .cobalt-surface .beat-split { align-items: center; }
   </style>
 
   <!-- Structured data (Schema.org / JSON-LD) -->
@@ -1437,18 +1519,97 @@
     </section>
 
     <!-- ==================== BEAT 3 ==================== -->
-    <hr class="beat-rule" aria-hidden="true">
-
-    <section class="section paper-surface" aria-labelledby="beat3-h">
+    <section class="section paper-surface" aria-labelledby="nv-a-h">
       <div class="grid">
-        <div class="beat-inner">
-          <span class="beat-num" data-reveal>02</span>
-          <h2 class="beat-headline" id="beat3-h" data-reveal data-delay="1">
-            Você leva o histórico para o consultório.
-          </h2>
-          <p class="beat-body" data-reveal data-delay="2">
-            Sem diagnósticos, sem interpretações médicas. Só organização. O Folio AI não faz o papel do médico, ele faz o papel da pasta que você nunca teve.
-          </p>
+        <div class="beat-split">
+          <div class="beat-inner">
+            <span class="beat-num" data-reveal>02</span>
+            <h2 class="beat-headline" id="nv-a-h" data-reveal data-delay="1">Cada tipo de exame no seu lugar.</h2>
+            <p class="beat-body" data-reveal data-delay="2">Sangue, imagem, vacinas e bioimpedância no mesmo arquivo. Filtre por tipo e, nos exames de imagem, veja tudo agrupado por região do corpo, sempre em ordem de data.</p>
+
+          </div>
+<div class="nv-mock" data-reveal data-delay="1" role="img" aria-label="Tela do Folio AI com filtros por tipo de exame e exames de imagem agrupados por região do corpo, com dados fictícios">
+            <p class="nv-mock-title">Exames</p>
+            <div class="nv-chips"><span class="nv-chip">Todos</span><span class="nv-chip">Sangue</span><span class="nv-chip on">Imagem</span><span class="nv-chip">Vacinas</span></div>
+            <div class="nv-group"><div class="nv-group-head"><span>Joelho direito</span><span>2 exames</span></div>
+              <div class="nv-row"><div>Ressonância<small>Clínica Exemplo</small></div><time>28 out. 2026</time></div>
+              <div class="nv-row"><div>Raio-X<small>Clínica Exemplo</small></div><time>14 ago. 2026</time></div></div>
+            <div class="nv-group"><div class="nv-group-head"><span>Joelho esquerdo</span><span>1 exame</span></div>
+              <div class="nv-row"><div>Ultrassom<small>Clínica Exemplo</small></div><time>02 jun. 2026</time></div></div>
+            <p class="nv-caption">Dados fictícios</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cobalt-surface" aria-labelledby="nv-b-h">
+      <div class="grid">
+        <div class="beat-split">
+          <div class="beat-inner">
+            <span class="beat-num" data-reveal>03</span>
+            <h2 class="beat-headline" id="nv-b-h" data-reveal data-delay="1">Laudo e imagens no mesmo exame.</h2>
+            <p class="beat-body" data-reveal data-delay="2">Guarde o laudo, as imagens da ressonância ou tomografia e o link do visualizador do laboratório em um exame só. Cada parte é opcional.</p>
+            <ul class="nv-list" data-reveal data-delay="2">
+              <li><strong>Link do visualizador.</strong> Cole o link que o laboratório enviou e abra com um toque.</li>
+              <li><strong>Imagens no arquivo.</strong> Envie o ZIP do exame e o Folio AI separa as séries, com miniaturas, para você passar pelas imagens.</li>
+              <li><strong>Passo a passo.</strong> Um guia dentro do app mostra como baixar o ZIP no portal do laboratório.</li>
+            </ul>
+          </div>
+<div class="nv-mock" data-reveal data-delay="1" role="img" aria-label="Tela do Folio AI com um exame de imagem: link do visualizador e séries de imagens com miniaturas, com dados fictícios">
+            <p class="nv-mock-title">Ressonância do joelho</p>
+            <div class="nv-linkbar"><span>Imagens do exame</span><span class="nv-btn">Abrir imagens</span></div>
+            <p class="nv-label">Imagens · 4 séries</p>
+            <div class="nv-series">
+              <div class="nv-serie"><div class="nv-thumb"></div><p>T2 sagital</p><small>24 imagens</small></div>
+              <div class="nv-serie"><div class="nv-thumb b"></div><p>T1 coronal</p><small>20 imagens</small></div>
+              <div class="nv-serie"><div class="nv-thumb b"></div><p>T2 axial</p><small>18 imagens</small></div>
+              <div class="nv-serie"><div class="nv-thumb"></div><p>T1 sagital</p><small>22 imagens</small></div>
+            </div>
+            <p class="nv-caption">Dados fictícios</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper-surface" aria-labelledby="nv-c-h">
+      <div class="grid">
+        <div class="beat-split">
+          <div class="beat-inner">
+            <span class="beat-num" data-reveal>04</span>
+            <h2 class="beat-headline" id="nv-c-h" data-reveal data-delay="1">Sua carteira de vacinação, guardada.</h2>
+            <p class="beat-body" data-reveal data-delay="2">Fotografe a carteira e o Folio AI registra cada dose. Quando a carteira traz a data da próxima dose, ela aparece em &ldquo;Próximas doses&rdquo; e você pode adicionar um lembrete ao seu calendário.</p>
+            <p class="nv-note" data-reveal data-delay="2">A data da próxima dose vem do que está escrito na carteira. O Folio AI não calcula esquemas de vacinação.</p>
+          </div>
+<div class="nv-mock" data-reveal data-delay="1" role="img" aria-label="Tela do Folio AI com o cartão Próximas doses, com dados fictícios">
+            <p class="nv-mock-title">Próximas doses</p>
+            <div class="nv-dose"><div>Vacina A, dose 2<small>Conforme a carteira</small></div><time>12 mar. 2027</time></div>
+            <div class="nv-dose"><div>Vacina B, reforço<small>Conforme a carteira</small></div><time>05 ago. 2027</time></div>
+            <div class="nv-btn-ghost" style="margin-top:14px">Adicionar ao calendário</div>
+            <p class="nv-caption">Dados fictícios</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cobalt-surface" aria-labelledby="beat3-h">
+      <div class="grid">
+        <div class="beat-split">
+          <div class="beat-inner">
+            <span class="beat-num" data-reveal>05</span>
+            <h2 class="beat-headline" id="beat3-h" data-reveal data-delay="1">Você leva o histórico para o consultório.</h2>
+            <p class="beat-body" data-reveal data-delay="2">Gere um link para o exame, escolha por quanto tempo ele vale e, se quiser, proteja com PIN. O médico abre as imagens no navegador, sem criar conta. Você cancela o link quando quiser e vê quando ele foi aberto.</p>
+            <p class="nv-note" data-reveal data-delay="2">Quem tem o link, e o PIN quando houver, abre o exame. Por isso o link expira e pode ser cancelado. Sem diagnósticos, sem interpretações médicas. Só organização: o Folio AI não faz o papel do médico, ele faz o papel da pasta que você nunca teve.</p>
+          </div>
+<div class="nv-mock" data-reveal data-delay="1" role="img" aria-label="Tela do Folio AI para criar um link de compartilhamento de um exame, com validade, PIN e histórico de acessos, com dados fictícios">
+            <p class="nv-mock-title">Compartilhar exame</p>
+            <div class="nv-meta">
+              <div><span>Validade</span><span>7 dias</span></div>
+              <div><span>PIN</span><span>Ativado</span></div>
+              <div><span>Acessos</span><span>1 registrado</span></div>
+            </div>
+            <div class="nv-btn-ghost">Cancelar link</div>
+            <p class="nv-caption">Dados fictícios</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1497,7 +1658,28 @@
                   Quais arquivos posso enviar?
                 </summary>
                 <div class="faq-a">
-                  <p>Você pode enviar PDFs de exames de sangue e de bioimpedância — o Folio AI identifica os valores disponíveis no documento e os organiza automaticamente no seu histórico. Exames de imagem podem ser guardados no seu arquivo, com o laudo vinculado depois.</p>
+                  <p>Você pode enviar PDFs de exames de sangue e de bioimpedância — o Folio AI identifica os valores disponíveis no documento e os organiza automaticamente no seu histórico. Exames de imagem podem ser guardados com o laudo, o ZIP das imagens e o link do visualizador do laboratório, cada parte opcional.</p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="faq-item">
+                <summary class="faq-q">
+                  Como subo um exame de imagem?
+                </summary>
+                <div class="faq-a">
+                  <p>Abra o exame no app e siga o guia, que mostra como baixar o ZIP no portal do laboratório. Você também pode colar o link do visualizador que o laboratório enviou.</p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="faq-item">
+                <summary class="faq-q">
+                  Como funciona o link para o médico?
+                </summary>
+                <div class="faq-a">
+                  <p>Você gera um link para um exame, define a validade e, se quiser, um PIN. O médico abre as imagens no navegador, sem criar conta. Você pode cancelar o link a qualquer momento e ver os acessos registrados.</p>
+                  <p>Quem tiver o link, e o PIN quando houver, abre o exame. Por isso o link expira e pode ser cancelado.</p>
                 </div>
               </details>
             </li>
