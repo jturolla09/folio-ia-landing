@@ -1065,7 +1065,7 @@
     width: 100%;
     max-width: 420px;
     justify-self: center;
-    box-shadow: 0 28px 72px oklch(0.06 0.03 264 / 0.18), 0 6px 20px oklch(0.06 0.03 264 / 0.10);
+    box-shadow: 0 2px 8px oklch(0.40 0.04 264 / 0.08), 0 16px 48px oklch(0.30 0.04 264 / 0.13), 0 4px 16px oklch(0.30 0.04 264 / 0.07);
     color: var(--ink);
   }
   .cobalt-surface .nv-mock {
@@ -1097,15 +1097,8 @@
 
   .nv-series { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .nv-serie { border: 1px solid var(--paper-border); border-radius: 12px; overflow: hidden; background: var(--paper); }
-  .nv-thumb {
-    height: 92px;
-    background:
-      radial-gradient(ellipse 34% 42% at 50% 52%, oklch(0.62 0.01 264) 0%, oklch(0.40 0.01 264) 55%, transparent 72%),
-      oklch(0.12 0.01 264);
-  }
-  .nv-thumb.b { background:
-      radial-gradient(ellipse 46% 30% at 50% 50%, oklch(0.66 0.01 264) 0%, oklch(0.38 0.01 264) 58%, transparent 74%),
-      oklch(0.12 0.01 264); }
+  .nv-thumb { height: 92px; background: oklch(0.12 0.01 264); }
+  .nv-thumb svg { display: block; width: 100%; height: 100%; }
   .nv-serie p { padding: 8px 10px 0; font-size: 0.8125rem; font-weight: 600; }
   .nv-serie small { display: block; padding: 0 10px 8px; font-size: 0.75rem; color: var(--ink-soft); }
   .nv-linkbar {
@@ -1133,7 +1126,36 @@
   .nv-meta span:first-child { color: var(--ink-soft); }
   .nv-meta span:last-child { font-weight: 600; }
   .nv-btn-ghost { text-align: center; border: 1px solid var(--paper-border); border-radius: 10px; padding: 9px; font-size: 0.8125rem; font-weight: 600; }
-  .cobalt-surface .beat-split { align-items: center; }
+  .nv-btn-ghost { margin-top: 14px; }
+  @media (min-width: 961px) {
+    .nv-flip .beat-inner { order: 2; }
+  }
+
+  /* Link para o médico: seção em largura total */
+  .nv-share { grid-column: 1 / -1; display: grid; gap: clamp(40px, 5vw, 64px); }
+  .nv-share .beat-inner { grid-column: auto; }
+  .nv-share .beat-headline { max-width: none; }
+  .nv-share .beat-headline span { display: block; }
+  .nv-share-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(40px, 5vw, 80px); }
+  .nv-share-views { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: stretch; }
+  .nv-share-views .nv-mock {
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 0 1px oklch(0.30 0.06 264 / 0.40);
+  }
+  .nv-share-views .nv-caption { margin-top: auto; padding-top: 12px; }
+  .nv-share-views .nv-series { grid-template-columns: repeat(3, 1fr); }
+  .nv-share-views .nv-thumb { height: 132px; }
+  .nv-sub { font-size: 0.8125rem; color: var(--ink-soft); margin: -8px 0 16px; }
+  @media (max-width: 960px) {
+    .nv-share-copy, .nv-share-views { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .nv-share-views .nv-series { grid-template-columns: 1fr 1fr; }
+    .nv-share-views .nv-serie:last-child { display: none; }
+    .nv-share-views .nv-thumb { height: 92px; }
+  }
   </style>
 
   <!-- Structured data (Schema.org / JSON-LD) -->
@@ -1219,7 +1241,23 @@
             "name": "Quais arquivos posso enviar?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Você pode enviar PDFs de exames de sangue e de bioimpedância — o Folio AI identifica os valores disponíveis no documento e os organiza automaticamente no seu histórico. Exames de imagem podem ser guardados no seu arquivo, com o laudo vinculado depois."
+              "text": "Você pode enviar PDFs de exames de sangue e de bioimpedância — o Folio AI identifica os valores disponíveis no documento e os organiza automaticamente no seu histórico. Exames de imagem podem ser guardados com o laudo, o ZIP das imagens e o link do visualizador do laboratório, cada parte opcional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como subo um exame de imagem?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Abra o exame no app e siga o guia, que mostra como baixar o ZIP no portal do laboratório. Você também pode colar o link do visualizador que o laboratório enviou."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona o link para o médico?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Você gera um link para as imagens de um exame, com validade de 24 horas ou 7 dias e, se quiser, um PIN. O médico abre as imagens no navegador, sem criar conta. Você pode cancelar o link a qualquer momento e ver os acessos registrados. Quem tiver o link, e o PIN quando houver, vê as imagens. Por isso o link expira e pode ser cancelado. Cancelar não apaga cópias que já foram baixadas."
             }
           },
           {
@@ -1530,7 +1568,7 @@
           </div>
 <div class="nv-mock" data-reveal data-delay="1" role="img" aria-label="Tela do Folio AI com filtros por tipo de exame e exames de imagem agrupados por região do corpo, com dados fictícios">
             <p class="nv-mock-title">Exames</p>
-            <div class="nv-chips"><span class="nv-chip">Todos</span><span class="nv-chip">Sangue</span><span class="nv-chip on">Imagem</span><span class="nv-chip">Vacinas</span></div>
+            <div class="nv-chips"><span class="nv-chip">Todos</span><span class="nv-chip">Sangue</span><span class="nv-chip on">Imagem</span><span class="nv-chip">Vacinas</span><span class="nv-chip">Bioimpedância</span></div>
             <div class="nv-group"><div class="nv-group-head"><span>Joelho direito</span><span>2 exames</span></div>
               <div class="nv-row"><div>Ressonância<small>Clínica Exemplo</small></div><time>28 out. 2026</time></div>
               <div class="nv-row"><div>Raio-X<small>Clínica Exemplo</small></div><time>14 ago. 2026</time></div></div>
@@ -1544,7 +1582,7 @@
 
     <section class="section cobalt-surface" aria-labelledby="nv-b-h">
       <div class="grid">
-        <div class="beat-split">
+        <div class="beat-split nv-flip">
           <div class="beat-inner">
             <span class="beat-num" data-reveal>03</span>
             <h2 class="beat-headline" id="nv-b-h" data-reveal data-delay="1">Laudo e imagens no mesmo exame.</h2>
@@ -1560,10 +1598,10 @@
             <div class="nv-linkbar"><span>Imagens do exame</span><span class="nv-btn">Abrir imagens</span></div>
             <p class="nv-label">Imagens · 4 séries</p>
             <div class="nv-series">
-              <div class="nv-serie"><div class="nv-thumb"></div><p>T2 sagital</p><small>24 imagens</small></div>
-              <div class="nv-serie"><div class="nv-thumb b"></div><p>T1 coronal</p><small>20 imagens</small></div>
-              <div class="nv-serie"><div class="nv-thumb b"></div><p>T2 axial</p><small>18 imagens</small></div>
-              <div class="nv-serie"><div class="nv-thumb"></div><p>T1 sagital</p><small>22 imagens</small></div>
+              <div class="nv-serie"><div class="nv-thumb"><svg viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M46 0h62c4 20 6 34 2 46s-4 28 0 46H52c4-18 2-32-2-44S44 20 46 0Z" fill="oklch(0.30 0.01 264)"/><path d="M66 0h26c0 14 2 22 8 28 5 6 3 15-5 17-10 3-24 2-30-3-5-5-3-12 0-18 2-7 1-14 1-24Z" fill="oklch(0.66 0.01 264)"/><path d="M64 52c10-3 26-3 35 0 2 6-3 11-8 15-2 7-2 15-1 25H70c1-10 0-18-2-24-4-5-7-10-4-16Z" fill="oklch(0.60 0.01 264)"/><path d="M55 22c5 1 6 14 2 19-5-1-7-15-2-19Z" fill="oklch(0.64 0.01 264)"/></svg></div><p>T2 sagital</p><small>24 imagens</small></div>
+              <div class="nv-serie"><div class="nv-thumb"><svg viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M44 0h72c2 18 6 32 3 46s-5 30-3 46H46c2-16-1-32-4-46S42 18 44 0Z" fill="oklch(0.30 0.01 264)"/><path d="M66 0h28c0 12 4 18 12 24 6 6 5 18-3 20-8 1-14-2-18-8h-10c-4 6-10 9-18 8-8-2-9-14-3-20 8-6 12-12 12-24Z" fill="oklch(0.66 0.01 264)"/><path d="M53 51h54c4 7-2 12-10 17-4 6-5 14-5 24H68c0-10-1-18-5-24-8-5-14-10-10-17Z" fill="oklch(0.60 0.01 264)"/></svg></div><p>T1 coronal</p><small>20 imagens</small></div>
+              <div class="nv-serie"><div class="nv-thumb"><svg viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><ellipse cx="80" cy="47" rx="46" ry="41" fill="oklch(0.30 0.01 264)"/><path d="M50 44c4-12 18-14 30-10 12-4 26-2 30 10 3 12-4 24-14 25-7 0-9-8-16-8s-9 8-16 8c-10-1-17-13-14-25Z" fill="oklch(0.64 0.01 264)"/><path d="M62 21c10-8 26-8 36 0-8 9-28 9-36 0Z" fill="oklch(0.60 0.01 264)"/></svg></div><p>T2 axial</p><small>18 imagens</small></div>
+              <div class="nv-serie"><div class="nv-thumb"><svg viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M46 0h62c4 20 6 34 2 46s-4 28 0 46H52c4-18 2-32-2-44S44 20 46 0Z" fill="oklch(0.30 0.01 264)"/><path d="M66 0h26c0 14 2 22 8 28 5 6 3 15-5 17-10 3-24 2-30-3-5-5-3-12 0-18 2-7 1-14 1-24Z" fill="oklch(0.66 0.01 264)"/><path d="M64 52c10-3 26-3 35 0 2 6-3 11-8 15-2 7-2 15-1 25H70c1-10 0-18-2-24-4-5-7-10-4-16Z" fill="oklch(0.60 0.01 264)"/><path d="M55 22c5 1 6 14 2 19-5-1-7-15-2-19Z" fill="oklch(0.64 0.01 264)"/></svg></div><p>T1 sagital</p><small>22 imagens</small></div>
             </div>
             <p class="nv-caption">Dados fictícios</p>
           </div>
@@ -1584,7 +1622,7 @@
             <p class="nv-mock-title">Próximas doses</p>
             <div class="nv-dose"><div>Vacina A, dose 2<small>Conforme a carteira</small></div><time>12 mar. 2027</time></div>
             <div class="nv-dose"><div>Vacina B, reforço<small>Conforme a carteira</small></div><time>05 ago. 2027</time></div>
-            <div class="nv-btn-ghost" style="margin-top:14px">Adicionar ao calendário</div>
+            <div class="nv-btn-ghost">Adicionar ao calendário</div>
             <p class="nv-caption">Dados fictícios</p>
           </div>
         </div>
@@ -1593,22 +1631,34 @@
 
     <section class="section cobalt-surface" aria-labelledby="beat3-h">
       <div class="grid">
-        <div class="beat-split">
+        <div class="nv-share">
           <div class="beat-inner">
             <span class="beat-num" data-reveal>05</span>
-            <h2 class="beat-headline" id="beat3-h" data-reveal data-delay="1">Você leva o histórico para o consultório.</h2>
-            <p class="beat-body" data-reveal data-delay="2">Gere um link para o exame, escolha por quanto tempo ele vale e, se quiser, proteja com PIN. O médico abre as imagens no navegador, sem criar conta. Você cancela o link quando quiser e vê quando ele foi aberto.</p>
-            <p class="nv-note" data-reveal data-delay="2">Quem tem o link, e o PIN quando houver, abre o exame. Por isso o link expira e pode ser cancelado. Sem diagnósticos, sem interpretações médicas. Só organização: o Folio AI não faz o papel do médico, ele faz o papel da pasta que você nunca teve.</p>
+            <h2 class="beat-headline" id="beat3-h" data-reveal data-delay="1"><span>Seu médico vê as imagens.</span> <span>Sem criar conta.</span></h2>
           </div>
-<div class="nv-mock" data-reveal data-delay="1" role="img" aria-label="Tela do Folio AI para criar um link de compartilhamento de um exame, com validade, PIN e histórico de acessos, com dados fictícios">
-            <p class="nv-mock-title">Compartilhar exame</p>
-            <div class="nv-meta">
-              <div><span>Validade</span><span>7 dias</span></div>
-              <div><span>PIN</span><span>Ativado</span></div>
-              <div><span>Acessos</span><span>1 registrado</span></div>
+          <div class="nv-share-copy" data-reveal data-delay="2">
+            <p class="beat-body">Gere um link para as imagens de um exame, válido por 24 horas ou 7 dias, com PIN se você quiser. O médico abre no navegador. Você vê os acessos e cancela o link quando quiser.</p>
+            <p class="beat-body">Sem diagnósticos, sem interpretações médicas. Só organização. O Folio AI não faz o papel do médico, ele faz o papel da pasta que você nunca teve.</p>
+          </div>
+          <div class="nv-share-views">
+            <div class="nv-mock" data-reveal data-delay="1" role="img" aria-label="O que você vê no Folio AI: link ativo com validade de 7 dias, PIN ativado, acessos registrados e opção de cancelar. Dados fictícios">
+              <p class="nv-label">O que você vê</p>
+              <p class="nv-mock-title">Link das imagens</p>
+              <div class="nv-meta">
+                <div><span>Validade</span><span>7 dias</span></div>
+                <div><span>PIN</span><span>Ativado</span></div>
+                <div><span>Link aberto</span><span>19 dez., 22:52</span></div>
+              </div>
+              <div class="nv-btn-ghost">Cancelar link</div>
+              <p class="nv-caption">Dados fictícios</p>
             </div>
-            <div class="nv-btn-ghost">Cancelar link</div>
-            <p class="nv-caption">Dados fictícios</p>
+            <div class="nv-mock" data-reveal data-delay="2" role="img" aria-label="O que o médico vê no navegador: séries de imagens da ressonância e a validade do link. Dados fictícios">
+              <p class="nv-label">O que o médico vê</p>
+              <p class="nv-mock-title">Ressonância do joelho</p>
+              <p class="nv-sub">Link válido até 25 dez. 2026</p>
+              <div class="nv-series"><div class="nv-serie"><div class="nv-thumb"><svg viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M46 0h62c4 20 6 34 2 46s-4 28 0 46H52c4-18 2-32-2-44S44 20 46 0Z" fill="oklch(0.30 0.01 264)"/><path d="M66 0h26c0 14 2 22 8 28 5 6 3 15-5 17-10 3-24 2-30-3-5-5-3-12 0-18 2-7 1-14 1-24Z" fill="oklch(0.66 0.01 264)"/><path d="M64 52c10-3 26-3 35 0 2 6-3 11-8 15-2 7-2 15-1 25H70c1-10 0-18-2-24-4-5-7-10-4-16Z" fill="oklch(0.60 0.01 264)"/><path d="M55 22c5 1 6 14 2 19-5-1-7-15-2-19Z" fill="oklch(0.64 0.01 264)"/></svg></div><p>T2 sagital</p><small>24 imagens</small></div><div class="nv-serie"><div class="nv-thumb"><svg viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M44 0h72c2 18 6 32 3 46s-5 30-3 46H46c2-16-1-32-4-46S42 18 44 0Z" fill="oklch(0.30 0.01 264)"/><path d="M66 0h28c0 12 4 18 12 24 6 6 5 18-3 20-8 1-14-2-18-8h-10c-4 6-10 9-18 8-8-2-9-14-3-20 8-6 12-12 12-24Z" fill="oklch(0.66 0.01 264)"/><path d="M53 51h54c4 7-2 12-10 17-4 6-5 14-5 24H68c0-10-1-18-5-24-8-5-14-10-10-17Z" fill="oklch(0.60 0.01 264)"/></svg></div><p>T1 coronal</p><small>20 imagens</small></div><div class="nv-serie"><div class="nv-thumb"><svg viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><ellipse cx="80" cy="47" rx="46" ry="41" fill="oklch(0.30 0.01 264)"/><path d="M50 44c4-12 18-14 30-10 12-4 26-2 30 10 3 12-4 24-14 25-7 0-9-8-16-8s-9 8-16 8c-10-1-17-13-14-25Z" fill="oklch(0.64 0.01 264)"/><path d="M62 21c10-8 26-8 36 0-8 9-28 9-36 0Z" fill="oklch(0.60 0.01 264)"/></svg></div><p>T2 axial</p><small>18 imagens</small></div></div>
+              <p class="nv-caption">Dados fictícios</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1678,8 +1728,8 @@
                   Como funciona o link para o médico?
                 </summary>
                 <div class="faq-a">
-                  <p>Você gera um link para um exame, define a validade e, se quiser, um PIN. O médico abre as imagens no navegador, sem criar conta. Você pode cancelar o link a qualquer momento e ver os acessos registrados.</p>
-                  <p>Quem tiver o link, e o PIN quando houver, abre o exame. Por isso o link expira e pode ser cancelado.</p>
+                  <p>Você gera um link para as imagens de um exame, com validade de 24 horas ou 7 dias e, se quiser, um PIN. O médico abre as imagens no navegador, sem criar conta. Você pode cancelar o link a qualquer momento e ver os acessos registrados.</p>
+                  <p>Quem tiver o link, e o PIN quando houver, vê as imagens. Por isso o link expira e pode ser cancelado. Cancelar não apaga cópias que já foram baixadas.</p>
                 </div>
               </details>
             </li>

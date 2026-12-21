@@ -95,3 +95,12 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 - Tela do médico (`exam-sharing/prints/6-medico-series.png`): não serve. Usa elipses cinza de teste no lugar das imagens e metade da tela vazia. Refazer com as séries reais do print acima, recortando a área vazia.
 - Guia de upload (`prints-guia/2-guia-aberto.png`): ainda não revisado para landing.
 - Todos os prints são capturas em tela estreita (celular). Na landing entram dentro da moldura de celular já usada no hero, convertidos para webp.
+
+## Revisão de design (21/12)
+
+- O bloco do médico virou seção em largura total, com duas telas: o que você vê e o que o médico vê.
+- Título trocado para "Seu médico vê as imagens. Sem criar conta.", porque o link compartilha só as imagens de um exame, não o histórico.
+- A frase "Sem diagnósticos, sem interpretações médicas" voltou ao tamanho de texto normal.
+- Miniaturas são ilustrações, não exames reais. Podem ser trocadas por prints reais se o João autorizar.
+- Os blocos já estão todos em `index.html` neste PR: mesclar publica todos de uma vez. Para publicar por etapas, separar em PRs.
+- Falta antes do merge: Política de Privacidade, Termos e `llms.txt`.
