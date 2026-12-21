@@ -110,4 +110,4 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 - Trocar a data "Última atualização" da Política e dos Termos pelo dia da publicação.
 - Atualizar também a Política e os Termos dentro do app (`legal.*` em pt-BR.json e en.json do folio-ia), que são textos separados.
 - No app, excluir um exame pela lista (`ExamsList.tsx`) ou excluir todos (`Settings.tsx`) não remove os arquivos de imagem do armazenamento. Só a exclusão pela tela do exame (`ExamDetail.tsx`) remove. Corrigir antes de lançar o #110.
-- Os arquivos DICOM são guardados e compartilhados sem remover nome e data de nascimento do paciente. A Política avisa. Decidir se o app também avisa ao criar o link.
+- Nome e nascimento do paciente: desde o commit 8dc1fed do #115, aparecem na tela do médico e saem dos arquivos baixados (remoção no navegador). Os originais continuam guardados e ainda podem ser obtidos por quem tem o link. Se a remoção passar para o servidor, atualizar a Política.
