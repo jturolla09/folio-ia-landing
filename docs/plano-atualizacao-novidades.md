@@ -9,7 +9,7 @@ Status: rascunho. Nada deste plano vai ao ar antes das features estarem em produ
 - Vacinas: o app só mostra a próxima dose quando ela está escrita na carteira. A landing nunca promete "calcula a próxima dose" nem "diz quando você deve vacinar".
 - Compartilhar com médico: é um link, não uma conta de médico. Não prometer "seguro" absoluto; falar dos controles reais (prazo, PIN opcional, revogar, registro de acessos).
 - Imagens: o app guarda, agrupa e deixa ver as séries. Não "lê" a imagem. O laudo continua sendo o do médico.
-- Plano pago: imagens (armazenamento) são Premium; link do visualizador e laudo são grátis. Confirmar valores finais com o João antes de citar números (2 GB por conta, 300 MB por exame foi decisão de migração, ainda não preço público).
+- Plano pago: decisão do João (21/12): a landing não cita Premium, limites nem preço. Nenhuma frase de plano nos blocos.
 
 ## Mapa: feature, onde entra na página, gate de publicação
 
@@ -44,7 +44,6 @@ Seção cobalt (respeita o ritmo cobalt/paper).
   - Link do visualizador. Cole o link que o laboratório enviou e abra com um toque.
   - Imagens no arquivo. Envie o ZIP do exame e o Folio AI separa as séries, com miniaturas, para você rolar as fatias.
   - Passo a passo. Um guia dentro do app mostra como pegar o ZIP no portal do laboratório.
-- Linha de plano: O link do visualizador e o laudo são gratuitos. Guardar as imagens faz parte do plano Premium. (só publicar com preço/limites confirmados)
 - Visual: prints reais já gerados: `/mnt/project-files/exam-imaging/prints-reais/` (1, 2, 4) e `prints-guia/2-guia-aberto.png`. Converter para webp como os heros atuais. Usar apenas dados fictícios (skill mock-screenshots do app-creation-plugin), nunca exame real.
 - FAQ "Quais arquivos posso enviar?" passa a: PDFs de sangue e bioimpedância têm os valores extraídos. Exames de imagem podem ser guardados com laudo, ZIP de imagens e link do visualizador.
 - Novo FAQ: "Como subo um exame de imagem?" Resposta curta apontando o guia do app.
@@ -80,11 +79,19 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 
 1. Rodar o checklist de copy acima (grep por "diagnóstic", "interpret", "alerta", "risco", "—", "!").
 2. Conferir no Chrome mobile 320 px e desktop; `prefers-reduced-motion`.
-3. Confirmar com João: valores do Premium, e se a página pode citar "Premium" antes da cobrança existir.
+3. Confirmar que nenhum print mostra exame real de pessoa identificável.
 4. Merge só depois do deploy do app correspondente. Vercel publica a landing no merge, então o merge é o gate.
 
-## Perguntas em aberto para o João
+## Decisões do João (21/12)
 
-1. Citar o plano Premium e limites de armazenamento na landing, ou só dizer "plano pago"?
-2. Quer a seção de compartilhamento com médico em destaque (reescrever beat 3) ou como item menor?
-3. Os mockups podem usar os prints reais já gerados no app (dados fictícios) ou prefere telas redesenhadas em HTML como o `app-frame` atual?
+1. Não citar Premium, limites nem preço. Feito neste plano.
+2. Compartilhar com médico entra no lugar do beat 3 atual (texto só, sem visual). Não desloca nenhuma seção. Se crescer, o bloco A (filtros) é o que fica menor, como faixa curta.
+3. Usar prints reais onde ficarem bons (avaliação abaixo).
+
+## Avaliação dos prints
+
+- Lista de séries do exame (`prints-reais/1-exame-com-link-e-series.png`): ficou bom, mostra o valor real do produto. Atenção: é uma ressonância real de pé. Só publicar se for do próprio João e ele aprovar; do contrário, trocar por imagem de banco de exemplo (DICOM público). Cortar o título para não expor lado/região se ele preferir.
+- Filtros e grupos por região (`exam-grouping/4-imagem-por-regiao.png`): dados fictícios, ficou bom, serve como está.
+- Tela do médico (`exam-sharing/prints/6-medico-series.png`): não serve. Usa elipses cinza de teste no lugar das imagens e metade da tela vazia. Refazer com as séries reais do print acima, recortando a área vazia.
+- Guia de upload (`prints-guia/2-guia-aberto.png`): ainda não revisado para landing.
+- Todos os prints são capturas em tela estreita (celular). Na landing entram dentro da moldura de celular já usada no hero, convertidos para webp.
