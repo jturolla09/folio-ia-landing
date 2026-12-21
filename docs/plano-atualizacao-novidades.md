@@ -108,6 +108,6 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 ## Conferir antes do merge
 
 - Trocar a data "Última atualização" da Política e dos Termos pelo dia da publicação.
-- Atualizar também a Política e os Termos dentro do app (`legal.*` em pt-BR.json e en.json do folio-ia), que são textos separados.
+- Política e Termos dentro do app (`legal.*` em pt-BR.json e en.json do folio-ia) são textos separados: as mesmas mudanças vão no #115. Confirmar que entraram.
 - No app, excluir um exame pela lista (`ExamsList.tsx`) ou excluir todos (`Settings.tsx`) não remove os arquivos de imagem do armazenamento. Só a exclusão pela tela do exame (`ExamDetail.tsx`) remove. Corrigir antes de lançar o #110.
 - Nome e nascimento do paciente: desde o commit 8dc1fed do #115, aparecem na tela do médico e saem dos arquivos baixados (remoção no navegador). Os originais continuam guardados e ainda podem ser obtidos por quem tem o link. Se a remoção passar para o servidor, atualizar a Política.
