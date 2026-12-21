@@ -44,7 +44,7 @@ Seção cobalt (respeita o ritmo cobalt/paper).
   - Link do visualizador. Cole o link que o laboratório enviou e abra com um toque.
   - Imagens no arquivo. Envie o ZIP do exame e o Folio AI separa as séries, com miniaturas, para você rolar as fatias.
   - Passo a passo. Um guia dentro do app mostra como pegar o ZIP no portal do laboratório.
-- Visual: prints reais já gerados: `/mnt/project-files/exam-imaging/prints-reais/` (1, 2, 4) e `prints-guia/2-guia-aberto.png`. Converter para webp como os heros atuais. Usar apenas dados fictícios (skill mock-screenshots do app-creation-plugin), nunca exame real.
+- Visual: mockup em HTML com ilustrações, nunca exame real.
 - FAQ "Quais arquivos posso enviar?" passa a: PDFs de sangue e bioimpedância têm os valores extraídos. Exames de imagem podem ser guardados com laudo, ZIP de imagens e link do visualizador.
 - Novo FAQ: "Como subo um exame de imagem?" Resposta curta apontando o guia do app.
 
@@ -86,13 +86,13 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 
 1. Não citar Premium, limites nem preço. Feito neste plano.
 2. Compartilhar com médico entra no lugar do beat 3 atual (texto só, sem visual). Não desloca nenhuma seção. Se crescer, o bloco A (filtros) é o que fica menor, como faixa curta.
-3. Usar prints reais onde ficarem bons (avaliação abaixo).
+3. Mockups com ilustrações. A ressonância real não pode ser publicada.
 
 ## Avaliação dos prints
 
-- Lista de séries do exame (`prints-reais/1-exame-com-link-e-series.png`): ficou bom, mostra o valor real do produto. Atenção: é uma ressonância real de pé. Só publicar se for do próprio João e ele aprovar; do contrário, trocar por imagem de banco de exemplo (DICOM público). Cortar o título para não expor lado/região se ele preferir.
+- Lista de séries do exame (`prints-reais/`): NÃO usar. O João decidiu (21/12) que a ressonância real não pode aparecer em página pública. Ficam as ilustrações.
 - Filtros e grupos por região (`exam-grouping/4-imagem-por-regiao.png`): dados fictícios, ficou bom, serve como está.
-- Tela do médico (`exam-sharing/prints/6-medico-series.png`): não serve. Usa elipses cinza de teste no lugar das imagens e metade da tela vazia. Refazer com as séries reais do print acima, recortando a área vazia.
+- Tela do médico (`exam-sharing/prints/6-medico-series.png`): não serve. Usa elipses cinza de teste no lugar das imagens e metade da tela vazia. Substituída por mockup com ilustrações.
 - Guia de upload (`prints-guia/2-guia-aberto.png`): ainda não revisado para landing.
 - Todos os prints são capturas em tela estreita (celular). Na landing entram dentro da moldura de celular já usada no hero, convertidos para webp.
 
@@ -101,6 +101,6 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 - O bloco do médico virou seção em largura total, com duas telas: o que você vê e o que o médico vê.
 - Título trocado para "Seu médico vê as imagens. Sem criar conta.", porque o link compartilha só as imagens de um exame, não o histórico.
 - A frase "Sem diagnósticos, sem interpretações médicas" voltou ao tamanho de texto normal.
-- Miniaturas são ilustrações, não exames reais. Podem ser trocadas por prints reais se o João autorizar.
+- Miniaturas são ilustrações, não exames reais. Decisão final do João.
 - Os blocos já estão todos em `index.html` neste PR: mesclar publica todos de uma vez. Para publicar por etapas, separar em PRs.
 - Falta antes do merge: Política de Privacidade, Termos e `llms.txt`.
