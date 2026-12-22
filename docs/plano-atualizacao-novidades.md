@@ -51,9 +51,9 @@ Seção cobalt (respeita o ritmo cobalt/paper).
 ## Bloco C: vacinas (após #113)
 
 - H2: Sua carteira de vacinação, guardada.
-- Corpo: Fotografe a carteira. O Folio AI registra cada dose e, quando a carteira traz a data da próxima dose, mostra no card "Próximas doses" e gera um lembrete no seu calendário.
+- Corpo: Fotografe a carteira. O Folio AI registra cada dose e, quando a carteira traz a data da próxima dose, gera um lembrete no seu calendário. Faltando menos de seis meses, a dose aparece em "Próximas vacinas".
 - Nota de rodapé do bloco: A data da próxima dose vem do que está escrito na carteira. O Folio AI não calcula esquemas de vacinação.
-- Visual: mockup do card "Próximas doses" com dados fictícios.
+- Visual: mockup do card "Próximas vacinas" com dados fictícios.
 - Atenção: lembrete é arquivo de calendário (.ics) com alarme, não push. Não escrever "notificação".
 
 ## Bloco D: compartilhar com o médico (após #115) e beat 3
@@ -108,6 +108,7 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 ## Conferir antes do merge
 
 - Trocar a data "Última atualização" da Política e dos Termos pelo dia da publicação.
-- Política e Termos dentro do app (`legal.*` em pt-BR.json e en.json do folio-ia) são textos separados: as mesmas mudanças estão no folio-ia #120, para mesclar com as features.
-- No app, excluir um exame pela lista (`ExamsList.tsx`) ou excluir todos (`Settings.tsx`) não remove os arquivos de imagem do armazenamento. Só a exclusão pela tela do exame (`ExamDetail.tsx`) remove. Corrigir antes de lançar o #110.
+- Política e Termos dentro do app (`legal.*` em pt-BR.json e en.json do folio-ia) são textos separados: as mesmas mudanças foram mescladas no folio-ia #120 (22/12/2026).
+- Exclusão de exame pela lista e "Apagar todos os exames": corrigido na main do folio-ia (22/12/2026), as imagens saem junto.
+- Mesclado não é publicado: confirmar que funções, web e Android estão no ar para o público.
 - Nome e nascimento do paciente: desde o commit 8dc1fed do #115, aparecem na tela do médico e saem dos arquivos baixados (remoção no navegador). Os originais continuam guardados e ainda podem ser obtidos por quem tem o link. Se a remoção passar para o servidor, atualizar a Política.
