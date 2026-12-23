@@ -169,44 +169,106 @@
 
 <main>
   <h1 class="page-title">Política de Privacidade</h1>
-  <p class="last-updated">Última atualização: 23 de julho de 2026</p>
+  <p class="last-updated">Última atualização: 23 de dezembro de 2026</p>
 
-  <p class="intro">O Folio ("nós") está comprometido em proteger seus dados pessoais de saúde. Esta política explica o que coletamos, por que e como é utilizado.</p>
+  <p class="intro">O Folio ("nós") trata dados pessoais e de saúde para organizar seus exames em um só lugar. Esta política explica o que coletamos, por que, com quem os dados são tratados e quais são as suas escolhas.</p>
 
   <div class="section">
     <h2>Dados que Coletamos</h2>
-    <p>• Endereço de email e senha (autenticação)
-• Idade, sexo e peso (perfil de saúde opcional)
-• Arquivos de exames (PDFs e imagens que você envia)
-• Valores de biomarcadores extraídos dos seus exames
-• Mensagens do Folio Coach e denúncias de conteúdo de IA
-• Status de assinatura e acesso para compras feitas na web
-• Preferências de tema e idioma (armazenadas localmente)</p>
+    <p>• Dados de conta e autenticação, incluindo endereço de email
+• Dados opcionais do perfil de saúde, como idade, sexo e peso
+• Arquivos de exames que você envia, biomarcadores extraídos e correções feitas por você
+• Imagens de exames (arquivos DICOM ou fotos), quando você as importa, com nome das séries, tipo de exame e quantidade de imagens
+• Região do corpo de exames de imagem, usada para agrupar a sua lista
+• Link do visualizador do laboratório, quando você o salva
+• Vacinas registradas: nome, dose, data de aplicação e data da próxima dose, quando informada
+• Links de compartilhamento que você cria e o histórico de acesso a eles
+• Mensagens do Folio Coach, o contexto necessário para respondê-las e denúncias de conteúdo de IA
+• Status de assinatura e acesso
+• Registros de ingestão por email e de entrega do serviço
+• Eventos pseudonimizados de uso do app, sem dados de saúde
+• Tema, idioma e outras preferências, armazenados no seu dispositivo</p>
+  </div>
+
+  <div class="section">
+    <h2>Imagens de Exames</h2>
+    <p>As imagens que você importa ficam em armazenamento privado, vinculado à sua conta. Elas não são enviadas à IA e o Folio não as interpreta.
+
+Guardamos os arquivos DICOM originais, sem alteração. Fotos são convertidas no seu aparelho antes do envio, sem os metadados da foto, como localização e câmera. Arquivos DICOM costumam trazer, dentro deles, informações incluídas pela clínica, como nome do paciente, data de nascimento e dados do exame. Essas informações continuam nos arquivos guardados na sua conta.
+
+O link do visualizador do laboratório pode conter uma credencial de acesso, por isso é guardado criptografado. Ao abri-lo, você sai do Folio e passa a valer a política do laboratório.</p>
+  </div>
+
+  <div class="section">
+    <h2>Compartilhamento por Link</h2>
+    <p>O compartilhamento só acontece quando você cria um link. Ele dá acesso apenas a um exame: as imagens e, se você deixar a opção “Incluir o laudo” ligada, o arquivo original do laudo. O link vale por 24 horas ou 7 dias e pode ter um PIN. Quem recebe não precisa de conta.
+
+Quem tiver o link, e o PIN quando houver, vê na tela o título e a data do exame, as imagens e, quando constam no arquivo, o nome e a data de nascimento do paciente. O download das imagens vem permitido e você pode desligá-lo ao criar o link.
+
+O laudo vai como você o enviou, sem nenhuma remoção: o arquivo costuma trazer seu nome e outros dados pessoais e de saúde. Quando o exame tem esse arquivo, a opção vem ligada, e quem abrir o link pode vê-lo e salvá-lo, mesmo com o download das imagens desligado. Desligue a opção se não quiser enviá-lo. Links criados antes de essa opção existir não mostram o laudo.
+
+Ao baixar pela página do link, os arquivos das imagens têm removidos os campos principais de identificação, como nome, data de nascimento, código do paciente, clínica e médicos. Essa remoção não torna o exame anônimo: textos gravados dentro da própria imagem e algumas informações técnicas podem permanecer. A remoção acontece no navegador de quem baixa, então uma pessoa com o link e conhecimento técnico ainda pode obter os arquivos originais. Envie o link apenas a quem você confia.
+
+Você pode cancelar o link a qualquer momento. Imagens que já estavam sendo carregadas podem continuar acessíveis por até 5 minutos, e cópias já salvas por quem recebeu não são apagadas.
+
+Para mostrar a você o histórico e proteger o link, registramos quando ele foi aberto, quais séries foram vistas ou baixadas, se o laudo foi aberto e tentativas com PIN errado. Não guardamos o endereço IP de quem acessa, e sim um código derivado dele. O link e o PIN também não são guardados em formato legível. O histórico permanece enquanto o exame existir na sua conta. Códigos de origem usados para bloquear tentativas repetidas são mantidos à parte, por segurança.</p>
+  </div>
+
+  <div class="section">
+    <h2>Vacinas</h2>
+    <p>Quando você envia uma foto ou arquivo da carteira de vacinação, a leitura é feita por IA, com o seu consentimento, da mesma forma que nos exames. A data da próxima dose vem do que está escrito na carteira ou do que você digita. O Folio não calcula esquemas de vacinação.
+
+Se você adicionar um lembrete ao calendário, o nome da vacina e a data passam a ficar também no aplicativo de calendário que você usa, fora do Folio.</p>
   </div>
 
   <div class="section">
     <h2>Serviços de Terceiros</h2>
-    <p>• Supabase — banco de dados, autenticação e armazenamento de arquivos
-• Google Gemini (processamento direto) — processamento de IA dos seus arquivos de exame para extração de biomarcadores e geração de insights por IA (Folio Coach e avaliações personalizadas de biomarcadores)
-• Stripe — processamento de assinaturas compradas na web; compras não são oferecidas no app Android
-• Mailgun — ingestão de emails para usuários premium</p>
+    <p>• Supabase: autenticação, banco de dados, funções de servidor e armazenamento de arquivos, incluindo as imagens de exames
+• Google Gemini ou o processador de IA configurado: leitura de exames e carteiras de vacinação, Folio Coach e informações de biomarcadores
+• Stripe: assinaturas compradas na web
+• RevenueCat e Google Play Billing: assinaturas compradas no app Android; nenhum dado de saúde é compartilhado com eles
+• Mailgun: ingestão opcional por email e envio de emails do serviço
+• PostHog Cloud (União Europeia): análises pseudonimizadas de uso
+• Sentry (União Europeia): registro de falhas e erros do app, sem dados de saúde, arquivos ou conteúdo de conversas
+
+Esses prestadores podem tratar dados em outros países, conforme seus termos e salvaguardas aplicáveis. O Folio não vende dados pessoais ou de saúde.</p>
+  </div>
+
+  <div class="section">
+    <h2>Análises de Uso e Registro de Erros</h2>
+    <p>Medimos interações pseudonimizadas, como telas visualizadas e etapas de fluxos, com base no nosso legítimo interesse (LGPD, art. 7º, IX). Os eventos não incluem valores de saúde, texto de exames, nomes de arquivos, mensagens ou emails, e não são usados para publicidade. Você pode desativar as análises nas Configurações do app.
+
+Antes da criação da conta, registramos no nosso banco de dados eventos do primeiro uso, como passos vistos e respostas que não são de saúde (objetivo com os exames e quantidade de exames), ligados a um identificador aleatório do aparelho.
+
+A página aberta por quem recebe um link também pode gerar esses eventos e registros de erro, sem identificar o exame.
+
+Este site usa o Vercel Web Analytics para medir visitas.</p>
   </div>
 
   <div class="section">
     <h2>Aviso sobre Processamento por IA</h2>
-    <p>Ao enviar um arquivo de exame, seu conteúdo é enviado ao Google Gemini para análise. A transferência ocorre após a ação e o consentimento aplicáveis no app. Consulte os termos e avisos dos provedores para informações sobre o tratamento deles.
+    <p>Com seu consentimento explícito e confirmação de maioridade (18+), dados de saúde podem ser enviados ao Google Gemini ou ao processador de IA configurado para a leitura de exames e carteiras de vacinação, respostas do Coach e informações de biomarcadores. O processador pode reter conteúdo para monitoramento de segurança ou abuso, conforme seus termos.
 
-Ao usar o Folio Coach ou solicitar uma avaliação personalizada de biomarcadores, os valores de biomarcadores relevantes e dados do perfil (idade, sexo e peso) são enviados ao Google Gemini para gerar uma resposta. Esses recursos produzem conteúdo gerado por IA apenas para fins informativos e não constituem aconselhamento médico. Você pode denunciar qualquer resposta de IA que considere inadequada diretamente no app.</p>
+As respostas da IA podem estar incompletas ou incorretas. São apenas informativas e não constituem aconselhamento médico. Você pode denunciar qualquer resposta diretamente no app; as denúncias retêm o contexto necessário para análise por até 30 dias. O histórico do Coach fica armazenado apenas no seu dispositivo.</p>
+  </div>
+
+  <div class="section">
+    <h2>Prevenção a Fraude nas Indicações</h2>
+    <p>Para prevenir fraudes no programa de indicações, derivamos um código unidirecional a partir do primeiro nome e da data de nascimento identificados no exame. O nome e a data em si não são armazenados por esse processo. Também mantemos a data original do exame e códigos de comparação dos resultados. Esses registros permanecem após a exclusão de um exame e são removidos quando a conta é excluída (LGPD, art. 11, II, g).</p>
   </div>
 
   <div class="section">
     <h2>Seus Direitos (LGPD)</h2>
-    <p>Nos termos da Lei Geral de Proteção de Dados (LGPD), você pode solicitar acesso, correção e exclusão dos seus dados pessoais. Usuários autenticados podem iniciar a exclusão nas Configurações. Para solicitar exclusão sem acesso ao app, use a página pública de <a href="/account-deletion.html" style="color:var(--blue-500)">exclusão de conta</a>. Registros estritamente necessários para obrigações legais, pagamentos, segurança, prevenção a fraude ou supressão de emails podem ser minimizados e mantidos durante o prazo aplicável.</p>
+    <p>Nos termos da Lei Geral de Proteção de Dados (LGPD), você pode solicitar acesso, correção, portabilidade quando aplicável, informações sobre o tratamento e exclusão dos seus dados pessoais.
+
+Usuários autenticados podem iniciar a exclusão da conta no app. Para solicitar sem acesso ao app, use a página pública de <a href="/account-deletion.html" style="color:var(--blue-500)">exclusão de conta</a>. A exclusão da conta apaga também as imagens de exames, os registros de vacinas, os links de compartilhamento e o histórico deles.
+
+Registros estritamente necessários para obrigações legais, pagamentos, segurança, prevenção a fraude ou supressão de emails podem ser minimizados e mantidos durante o prazo aplicável. Os dados são protegidos em trânsito e por controles de acesso, mas nenhum sistema garante segurança absoluta.</p>
   </div>
 
   <div class="section">
     <h2>Contato</h2>
-    <p>Para dúvidas sobre privacidade ou solicitações de dados, entre em contato pelo email <a href="mailto:suporte@folio-ai.app" style="color:var(--blue-500)">suporte@folio-ai.app</a>.</p>
+    <p>Para dúvidas sobre privacidade ou solicitações de dados, escreva para <a href="mailto:suporte@folio-ai.app" style="color:var(--blue-500)">suporte@folio-ai.app</a>. Não envie exames, prontuários ou senhas por email.</p>
   </div>
 </main>
 

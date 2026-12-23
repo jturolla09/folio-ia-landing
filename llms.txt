@@ -1,6 +1,6 @@
 # Folio AI
 
-> O Folio AI organiza exames de sangue, bioimpedância e imagem enviados em PDF em um histórico cronológico pessoal.
+> O Folio AI organiza exames de sangue, bioimpedância e imagem, além da carteira de vacinação, em um histórico cronológico pessoal.
 
 ## URLs oficiais
 
@@ -13,14 +13,18 @@
 ## O que o produto faz
 
 - Extrai valores disponíveis em PDFs de exames de sangue e de bioimpedância.
-- Guarda exames de imagem no arquivo, com o laudo vinculado depois.
+- Guarda laudo, imagens (ZIP com arquivos DICOM, DICOM avulso ou fotos) e link do visualizador do laboratório no mesmo exame, cada parte opcional.
+- Filtra exames por tipo e agrupa exames de imagem por região do corpo.
+- Registra vacinas e mostra a próxima dose quando a data está escrita na carteira ou é digitada pelo usuário.
+- Compartilha um exame com um médico por link (imagens e, se a pessoa quiser, o laudo original), com validade de 24 horas ou 7 dias, PIN opcional, histórico de acessos e cancelamento.
 - Organiza resultados e biomarcadores em uma linha do tempo.
 - Ajuda o usuário a levar um histórico organizado para consultas.
 
 ## Limites do produto
 
 - Não realiza diagnósticos.
-- Não interpreta resultados médicos.
+- Não interpreta resultados médicos nem imagens de exames.
+- Não calcula esquemas de vacinação.
 - Não substitui profissionais de saúde.
 - Não oferece aconselhamento médico.
 
