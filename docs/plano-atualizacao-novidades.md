@@ -112,4 +112,4 @@ Reescrever o beat 3 atual ("Você leva o histórico para o consultório"), mante
 - Exclusão de exame pela lista e "Apagar todos os exames": corrigido na main do folio-ia (22/12/2026), as imagens saem junto.
 - Mesclado não é publicado: confirmar que funções, web e Android estão no ar para o público.
 - Nome e nascimento do paciente: desde o commit 8dc1fed do #115, aparecem na tela do médico e saem dos arquivos baixados (remoção no navegador). Os originais continuam guardados e ainda podem ser obtidos por quem tem o link. Se a remoção passar para o servidor, atualizar a Política.
-- Laudo no link do médico (folio-ia #130): textos prontos em `/mnt/project-files/landing/laudo-no-link.patch` (Política, Termos, landing, FAQ, llms.txt). Aplicar só quando o #130 estiver no ar; antes disso o link leva só imagens.
+- Laudo no link do médico (folio-ia #130): mesclado em 23/12/2026 e publicado no site do app; textos aplicados neste PR. Testar o laudo no link em produção antes do merge.
